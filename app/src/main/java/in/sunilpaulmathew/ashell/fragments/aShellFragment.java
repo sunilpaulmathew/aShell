@@ -604,15 +604,23 @@ public class aShellFragment extends BaseFragment {
         mShellOutputAdapter.updateData(null);
         mSearchButton.setEnabled(false);
         mClearButton.setEnabled(false);
-        mCommand.setHint(getString(R.string.command_hint));
         hideButtons();
-        if (!mCommand.isFocused()) mCommand.requestFocus();
+        if (Utils.keyboardOnStart(requireActivity())) {
+            mCommand.setHint(getString(R.string.command_hint));
+            requestFocus();
+        } else {
+            clearFocus();
+        }
     }
 
     private void hideSearchBar() {
         mSearchWord.setText(null);
         mSearchWord.setVisibility(GONE);
-        if (!mCommand.isFocused()) mCommand.requestFocus();
+        if (Utils.keyboardOnStart(requireActivity())) {
+            requestFocus();
+        } else {
+            clearFocus();
+        }
         mBookMarksButton.setVisibility(VISIBLE);
         mHistoryButton.setVisibility(VISIBLE);
         mClearButton.setVisibility(VISIBLE);
@@ -769,6 +777,7 @@ public class aShellFragment extends BaseFragment {
 
     public void clearFocus() {
         if (mCommand != null) {
+            mCommand.setHint(null);
             mCommand.clearFocus();
         }
 
