@@ -3,11 +3,13 @@ package in.sunilpaulmathew.ashell.adapters;
 import static android.view.View.GONE;
 import static android.view.View.VISIBLE;
 
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.AppCompatImageButton;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.button.MaterialButton;
@@ -17,6 +19,7 @@ import java.util.List;
 
 import in.sunilpaulmathew.ashell.R;
 import in.sunilpaulmathew.ashell.serializables.CommandEntry;
+import in.sunilpaulmathew.ashell.utils.Bookmarks;
 import in.sunilpaulmathew.ashell.utils.Settings;
 
 /*
@@ -50,6 +53,7 @@ public class BookmarksAdapter extends RecyclerView.Adapter<BookmarksAdapter.View
 
         if (editable) {
             holder.action.setVisibility(selectedPosition != position ? GONE : VISIBLE);
+            holder.menu.setImageResource(R.drawable.ic_delete);
 
             if (entry.getSummary() != null) {
                 holder.summary.setText(entry.getSummary());
@@ -61,11 +65,32 @@ public class BookmarksAdapter extends RecyclerView.Adapter<BookmarksAdapter.View
             holder.action.setIconResource(R.drawable.ic_edit);
             holder.action.setText(R.string.edit);
         } else {
+            holder.menu.setImageResource(Bookmarks.isBookmarked(entry.getTitle(), holder.itemView.getContext()) ? R.drawable.ic_starred : R.drawable.ic_star);
             holder.summary.setVisibility(GONE);
             holder.action.setVisibility(GONE);
         }
 
-        holder.action.setOnClickListener(v -> clickListener.onItemClick(this.data.get(holder.getBindingAdapterPosition()).getTitle(), true));
+        holder.menu.setVisibility(VISIBLE);
+
+        holder.menu.setOnClickListener(v -> {
+            int currentPosition = holder.getBindingAdapterPosition();
+            Context context = v.getContext();
+            boolean isBookMarked = Bookmarks.isBookmarked(entry.getTitle(), context);
+            if (editable) {
+                Bookmarks.deleteFromBookmark(entry.getTitle(), context);
+                this.data.remove(currentPosition);
+                notifyItemRemoved(currentPosition);
+            } else {
+                if (isBookMarked) {
+                    Bookmarks.deleteFromBookmark(entry.getTitle(), context);
+                } else {
+                    Bookmarks.addToBookmark(entry.getTitle(), context);
+                }
+                notifyItemChanged(currentPosition);
+            }
+        });
+
+        holder.action.setOnClickListener(v -> clickListener.onItemClick(entry.getTitle(), true));
 
         Settings.setSlideInAnimation(holder.itemView, position);
     }
@@ -76,12 +101,14 @@ public class BookmarksAdapter extends RecyclerView.Adapter<BookmarksAdapter.View
     }
 
     public class ViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+        private final AppCompatImageButton menu;
         private final MaterialButton action;
         private final MaterialTextView title, summary;
 
         public ViewHolder(View view) {
             super(view);
             view.setOnClickListener(this);
+            this.menu = view.findViewById(R.id.menu);
             this.action = view.findViewById(R.id.apply);
             this.title = view.findViewById(R.id.title);
             this.summary = view.findViewById(R.id.summary);
