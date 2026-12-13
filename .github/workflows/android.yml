@@ -3,6 +3,7 @@ name: Android CI
 on:
   push:
     branches: [ "master" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "master" ]
 
@@ -31,20 +32,22 @@ jobs:
       - name: Run unit tests
         run: ./gradlew test
 
+      # ---------------------------------------------------------
+      # 1. SIGNED APK (Runs ONLY on push to master branch)
+      # ---------------------------------------------------------
       - name: Decode signing keystore
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/master'
         env:
           KEYSTORE_BASE64: ${{ secrets.SIGNING_CERT_P12 }}
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 --decode > app/signing_cert.p12
-          else
+          if [ -z "$KEYSTORE_BASE64" ]; then
             echo "Error: SIGNING_CERT_P12 secret is empty!"
             exit 1
           fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > app/signing_cert.p12
 
       - name: Build signed release APK
-        if: github.event_name == 'push'
+        if: github.ref == 'refs/heads/master'
         env:
           KEYSTORE_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
           KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
@@ -55,9 +58,23 @@ jobs:
         if: always()
         run: rm -f app/signing_cert.p12
 
-      - name: Upload APK Release - ${{ env.repository_name }}
-        if: github.event_name == 'push'
+      - name: Upload Signed APK
+        if: github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.repository_name }}-${{ env.date_today }}-release
-          path: app/build/outputs/apk/**/release/*.apk
+          name: ${{ env.repository_name }}-${{ env.date_today }}-signed
+          path: app/build/outputs/apk/release/*.apk
+
+      # ---------------------------------------------------------
+      # 2. UNSIGNED APK (Runs ONLY on push of a v* tag)
+      # ---------------------------------------------------------
+      - name: Build unsigned release APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ./gradlew assembleRelease
+
+      - name: Upload Unsigned APK
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.repository_name }}-${{ github.ref_name }}-unsigned-release
+          path: app/build/outputs/apk/release/*-unsigned.apk
