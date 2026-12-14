@@ -28,8 +28,8 @@ android {
         applicationId "in.sunilpaulmathew.ashell"
         minSdk 24
         targetSdk 37
-        versionCode 32
-        versionName "v0.32"
+        versionCode 33
+        versionName "v0.33"
     }
 
     buildTypes {

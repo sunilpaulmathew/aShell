@@ -1,0 +1,4 @@
+* Added a delete button directly to bookmark items for quicker cleanup.
+* Added a bookmark toggle icon to history items to easily add or remove bookmarks.
+* Added a "More Apps" section in Settings to explore other utilities.
+* Updated Japanese and Korean translations.

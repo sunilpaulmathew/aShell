@@ -6,6 +6,14 @@ include_in_header: true
 
 <h2 style="color: blue">🆕 What's New</h2>
 
+### ✨ 26. [v0.33](https://gitlab.com/sunilpaulmathew/ashell/-/releases/v0.33) *(Dec 14 2026)*
+- Added a delete button directly to bookmark items for quicker cleanup.
+- Added a bookmark toggle icon to history items to easily add or remove bookmarks.
+- Added a "More Apps" section in Settings to explore other utilities.
+- Updated Japanese and Korean translations.
+
+<hr>
+
 ### ✨ 25. [v0.32](https://gitlab.com/sunilpaulmathew/ashell/-/releases/v0.32) *(Nov 18 2026)*
 - Added options in Settings to back up and restore your bookmarks.
 - Added new settings to customize keyboard behavior on app launch and when scrolling.
