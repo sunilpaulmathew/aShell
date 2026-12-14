@@ -17,6 +17,13 @@ public class MenuEntry implements Serializable {
         this.id = id;
     }
 
+    public MenuEntry(String titleText, String descriptionText, int drawable, int id) {
+        this.titleText = titleText;
+        this.descriptionText = descriptionText;
+        this.drawable = drawable;
+        this.id = id;
+    }
+
     public MenuEntry(String titleText, int drawable, int id) {
         this.titleText = titleText;
         this.descriptionText = null;

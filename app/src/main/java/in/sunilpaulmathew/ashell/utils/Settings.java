@@ -125,15 +125,19 @@ public class Settings {
         String hexColor = dark ? "#1E1E23" : "#FFFFFF";
         if (icon == R.drawable.ic_shell) {
             hexColor = dark ? "#1E293B" : "#F1F5F9";
-        } else if (icon == R.drawable.ic_technology) {
+        } else if (icon == R.drawable.ic_technology
+                || icon == R.drawable.ic_weather) {
             hexColor = dark ? "#064E3B" : "#D1FAE5";
-        } else if (icon == R.drawable.ic_charging_high) {
+        } else if (icon == R.drawable.ic_charging_high
+                || icon == R.drawable.ic_battery_plus) {
             hexColor = dark ? "#78350F" : "#FEF3C7";
         } else if (icon == R.drawable.ic_folder) {
             hexColor = dark ? "#4C1D95" : "#EDE9FE";
-        } else if (icon == R.drawable.ic_apps) {
+        } else if (icon == R.drawable.ic_apps
+                || icon == R.drawable.ic_package_manager) {
             hexColor = dark ? "#0C4A6E" : "#E0F2FE";
-        } else if (icon == R.drawable.ic_logcat) {
+        } else if (icon == R.drawable.ic_logcat
+                || icon == R.drawable.ic_playstore) {
             hexColor = dark ? "#881337" : "#FFE4E6";
         }
         return Color.parseColor(hexColor);
@@ -144,15 +148,19 @@ public class Settings {
         String hexColor = dark ? "#FFFFFF" : "#000000";
         if (icon == R.drawable.ic_shell) {
             hexColor = dark ? "#475569" : "#94A3B8";
-        } else if (icon == R.drawable.ic_technology) {
+        } else if (icon == R.drawable.ic_technology
+                || icon == R.drawable.ic_weather) {
             hexColor = dark ? "#34D399" : "#10B981";
-        } else if (icon == R.drawable.ic_charging_high) {
+        } else if (icon == R.drawable.ic_charging_high
+                || icon == R.drawable.ic_battery_plus) {
             hexColor = dark ? "#FFF3E0" : "#E65100";
         } else if (icon == R.drawable.ic_folder) {
             hexColor = dark ? "#A78BFA" : "#7C3AED";
-        } else if (icon == R.drawable.ic_apps) {
+        } else if (icon == R.drawable.ic_apps
+                || icon == R.drawable.ic_package_manager) {
             hexColor = dark ? "#38BDF8" : "#0284C7";
-        } else if (icon == R.drawable.ic_logcat) {
+        } else if (icon == R.drawable.ic_logcat
+                || icon == R.drawable.ic_playstore) {
             hexColor = dark ? "#E1F5FE" : "#01579B";
         }
         return Color.parseColor(hexColor);

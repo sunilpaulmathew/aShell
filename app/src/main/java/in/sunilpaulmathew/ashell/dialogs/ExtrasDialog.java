@@ -30,18 +30,18 @@ public abstract class ExtrasDialog extends BottomSheetDialog {
 
     private final ChooseExtrasAdapter adapter;
 
-    public ExtrasDialog(Context activity) {
-        super(activity);
+    public ExtrasDialog(Context context) {
+        super(context);
 
-        View root = View.inflate(activity, R.layout.layout_extras, null);
+        View root = View.inflate(context, R.layout.layout_extras, null);
         MaterialButton apply = root.findViewById(R.id.apply);
         MaterialButton cancel = root.findViewById(R.id.cancel);
         RecyclerView recyclerView = root.findViewById(R.id.recycler_view);
 
-        adapter = new ChooseExtrasAdapter(getData(activity));
+        adapter = new ChooseExtrasAdapter(getData(context));
 
         recyclerView.setItemAnimator(null);
-        recyclerView.setLayoutManager(new GridLayoutManager(activity, Settings.getSpanCount(activity.getResources().getConfiguration())));
+        recyclerView.setLayoutManager(new GridLayoutManager(context, Settings.getSpanCount(context.getResources().getConfiguration())));
         recyclerView.setAdapter(adapter);
 
         root.post(() -> {

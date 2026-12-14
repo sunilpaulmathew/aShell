@@ -66,6 +66,8 @@ public class SettingsEntry implements Serializable {
         } else if (this.mIcon == R.drawable.ic_amoled_theme ||
                 this.mIcon == R.drawable.ic_github) {
             hexColor = dark ? "#58A6FF" : "#0969DA";
+        } else if (this.mIcon == R.drawable.ic_apps) {
+            hexColor = dark ? "#FFF3E0" : "#E65100";
         } else if (this.mIcon == R.drawable.ic_extras) {
             hexColor = dark ? "#CE93D8" : "#7B1FA2";
         } else if (this.mIcon == R.drawable.ic_email

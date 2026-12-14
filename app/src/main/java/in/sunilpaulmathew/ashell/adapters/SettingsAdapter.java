@@ -26,6 +26,7 @@ import in.sunilpaulmathew.ashell.R;
 import in.sunilpaulmathew.ashell.dialogs.ExamplesDialog;
 import in.sunilpaulmathew.ashell.dialogs.ExtrasDialog;
 import in.sunilpaulmathew.ashell.dialogs.KeyboardBehaviorDialog;
+import in.sunilpaulmathew.ashell.dialogs.MoreAppsDialog;
 import in.sunilpaulmathew.ashell.dialogs.PolicyDialog;
 import in.sunilpaulmathew.ashell.dialogs.SingleChoiceAlertDialog;
 import in.sunilpaulmathew.ashell.serializables.ExtrasChooserEntry;
@@ -237,12 +238,14 @@ public class SettingsAdapter extends RecyclerView.Adapter<SettingsAdapter.ViewHo
             } else if (position == 9) {
                 Utils.loadUrl("https://shizuku.rikka.app/", context);
             } else if (position == 10) {
-                Utils.loadUrl("https://github.com/sunilpaulmathew/aShell", context);
+                new MoreAppsDialog(context);
             } else if (position == 11) {
-                Utils.loadUrl("https://poeditor.com/join/project/20PSoEAgfX", context);
+                Utils.loadUrl("https://github.com/sunilpaulmathew/aShell", context);
             } else if (position == 12) {
-                new PolicyDialog(context);
+                Utils.loadUrl("https://poeditor.com/join/project/20PSoEAgfX", context);
             } else if (position == 13) {
+                new PolicyDialog(context);
+            } else if (position == 14) {
                 Utils.loadUrl("mailto:smartpack.org@gmail.com", context);
             }
         }
